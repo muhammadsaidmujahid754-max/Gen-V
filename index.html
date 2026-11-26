@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYUBAND TECH — Jasa Pembuatan Website Profesional & Aplikasi Web</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0284c7',
+                            teal: '#0d9488',
+                            emerald: '#10b981',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Smooth Transitions */
+        body {
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .dark .glass-nav {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Subtle Hover Glow */
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-teal-500 selection:text-white overflow-x-hidden relative">
+
+    <!-- Ambient Animated Background Gradients -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[28rem] h-[28rem] bg-sky-400/25 dark:bg-sky-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-[20%] right-[-5%] w-[30rem] h-[30rem] bg-teal-400/25 dark:bg-teal-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-10%] left-[25%] w-[32rem] h-[32rem] bg-emerald-400/20 dark:bg-emerald-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Custom Spotlight Cursor Glow (Desktop) -->
+    <div id="cursor-glow" class="pointer-events-none fixed w-80 h-80 rounded-full bg-gradient-to-r from-sky-400/10 via-teal-400/10 to-emerald-400/10 blur-3xl -translate-x-1/2 -translate-y-1/2 z-0 hidden lg:block transition-opacity duration-300 opacity-0"></div>
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/70 dark:border-slate-800/70 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 via-teal-500 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-teal-500/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl tracking-tight bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 dark:from-sky-400 dark:via-teal-300 dark:to-emerald-400 bg-clip-text text-transparent">
+                            SYUBAND TECH
+                        </span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 -mt-1">Digital Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#keunggulan" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Keunggulan</a>
+                    <a href="#paket" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Paket Harga</a>
+                    <a href="#proses" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Alur Kerja</a>
+                    <a href="#kontak" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Hubungi Kami</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle + CTA -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Ganti Tema Gelap/Terang" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <i data-lucide="sun" id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <!-- CTA Button -->
+                    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 shadow-md shadow-teal-600/20 hover:shadow-lg hover:shadow-teal-600/30 transition-all active:scale-95">
+                        <span>Konsultasi Gratis</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/70 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+            <a href="#keunggulan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Keunggulan</a>
+            <a href="#paket" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Paket Harga</a>
+            <a href="#proses" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Alur Kerja</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Hubungi Kami</a>
+            <div class="pt-2">
+                <a href="#kontak" class="mobile-link flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600">
+                    <span>Mulai Konsultasi Gratis</span>
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Copywriting -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Partner Digital Terpercaya untuk UMKM & Perusahaan</span>
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.15] tracking-tight text-slate-900 dark:text-white mb-6">
+                        Bangun Website Profesional yang <span class="bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 bg-clip-text text-transparent">Meningkatkan Kredibilitas & Omzet</span> Bisnis Anda
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Dari landing page berkonversi tinggi, company profile elegan, hingga aplikasi web full-stack custom. Kami merancang solusi digital cepat, aman, dan SEO-friendly sesuai kebutuhan bisnis Anda.
+                    </p>
+
+                    <!-- Hero CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#paket" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-semibold text-white bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 shadow-xl shadow-teal-600/25 hover:shadow-teal-600/40 transition-all active:scale-95">
+                            <span>Lihat Pilihan Paket</span>
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-semibold glass-card text-slate-800 dark:text-white hover:border-teal-500/50 transition-all active:scale-95">
+                            <i data-lucide="message-square-text" class="w-5 h-5 text-teal-600 dark:text-teal-400"></i>
+                            <span>Konsultasi Gratis</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">150+</p>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Website Dirilis</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-teal-600 dark:text-teal-400">99.9%</p>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Skor Performa</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">24/7</p>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Support Teknis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive UI / Code Mockup -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none animate-float">
+                        <!-- Glow behind mockup -->
+                        <div class="absolute -inset-2 bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 rounded-3xl blur-xl opacity-25 dark:opacity-35"></div>
+                        
+                        <!-- Main Browser / Code Window -->
+                        <div class="relative glass-card rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200/80 dark:border-slate-700/80">
+                            <!-- Window Top Bar -->
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200/70 dark:border-slate-700/70">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <div class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="lock" class="w-3 h-3 text-emerald-500"></i>
+                                    <span>https://bisnisanda.co.id</span>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">LIVE</span>
+                            </div>
+
+                            <!-- Simulated Dashboard & Code Snippet -->
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-500/10 via-teal-500/10 to-emerald-500/10 border border-teal-500/20">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-semibold text-teal-700 dark:text-teal-300">Konversi Pengunjung</span>
+                                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">+184% Bulan Ini</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="w-4/5 h-full bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 rounded-full"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Code Block Preview -->
+                                <div class="rounded-2xl bg-slate-900 text-slate-200 p-4 font-mono text-xs leading-relaxed overflow-x-auto shadow-inner">
+                                    <div class="flex items-center justify-between text-slate-400 text-[10px] mb-2">
+                                        <span>deploy-production.config.js</span>
+                                        <span class="text-teal-400">Ready</span>
+                                    </div>
+                                    <p><span class="text-sky-400">const</span> <span class="text-emerald-400">websiteBisnis</span> = {</p>
+                                    <p class="pl-4">desain: <span class="text-amber-300">'Modern & Responsif'</span>,</p>
+                                    <p class="pl-4">kecepatan: <span class="text-amber-300">'99/100 PageSpeed'</span>,</p>
+                                    <p class="pl-4">seoFriendly: <span class="text-sky-400">true</span>,</p>
+                                    <p class="pl-4">keamananSSL: <span class="text-sky-400">true</span></p>
+                                    <p>};</p>
+                                </div>
+
+                                <!-- Mini Feature Badges -->
+                                <div class="grid grid-cols-2 gap-3 pt-1">
+                                    <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                                        <div class="p-2 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400">
+                                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold">Mobile First</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Semua Layar</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                                        <div class="p-2 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold">Free SSL & Domain</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Siap Pakai</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         KEUNGGULAN / FITUR UTAMA
+    =========================================== -->
+    <section id="keunggulan" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Mengapa Memilih Kami</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2 mb-4">
+                    Standar Kualitas Tinggi di Setiap Baris Kode
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300">
+                    Kami tidak sekadar membuat tampilan menarik, tetapi memastikan website Anda bekerja maksimal sebagai mesin pertumbuhan bisnis.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fitur 1 -->
+                <div class="glass-card card-hover rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-sky-500/40">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-5">
+                        <i data-lucide="monitor-smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2.5">Desain Responsif</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Tampilan presisi dan nyaman diakses dari smartphone, tablet, laptop, hingga layar monitor besar.
+                    </p>
+                </div>
+
+                <!-- Fitur 2 -->
+                <div class="glass-card card-hover rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-teal-500/40">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-5">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2.5">Cepat & SEO Friendly</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Struktur kode bersih dengan optimasi kecepatan tinggi agar mudah terindeks dan naik peringkat di Google.
+                    </p>
+                </div>
+
+                <!-- Fitur 3 -->
+                <div class="glass-card card-hover rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-emerald-500/40">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2.5">Keamanan Terjamin</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Dilengkapi sertifikat SSL (HTTPS), proteksi formulir anti-spam, serta standar keamanan aplikasi modern.
+                    </p>
+                </div>
+
+                <!-- Fitur 4 -->
+                <div class="glass-card card-hover rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-cyan-500/40">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-5">
+                        <i data-lucide="headset" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2.5">Dukungan Maintenance</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Garansi perbaikan bug, panduan penggunaan, serta dukungan teknis berkelanjutan setelah website online.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PILIHAN PAKET HARGA (3 PAKET UTAMA)
+    =========================================== -->
+    <section id="paket" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">Investasi Terjangkau & Transparan</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2 mb-4">
+                    Pilih Paket Website Sesuai Skala Bisnis Anda
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300">
+                    Klik tombol <strong>"Pilih Paket"</strong> pada layanan yang Anda inginkan untuk langsung mengisi form konsultasi di bawah.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- PAKET 1: LANDING PAGE -->
+                <div class="glass-card card-hover rounded-3xl p-8 flex flex-col justify-between shadow-lg border border-slate-200/80 dark:border-slate-800">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300">
+                                Fokus Konversi
+                            </span>
+                            <i data-lucide="rocket" class="w-6 h-6 text-sky-500"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mb-2">Landing Page</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                            Cocok untuk promosi produk tunggal, iklan digital (Ads), event, atau personal branding cepat.
+                        </p>
+
+                        <div class="mb-6 pb-6 border-b border-slate-200/70 dark:border-slate-800">
+                            <span class="text-xs text-slate-500 dark:text-slate-400"></span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 dark:text-slate-300 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-500 shrink-0 mt-0.5"></i>
+                                <span>1 Halaman Panjang Fokus Konversi (High-Converting Copy)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-500 shrink-0 mt-0.5"></i>
+                                <span>Desain Modern & 100% Responsif Mobile</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-500 shrink-0 mt-0.5"></i>
+                                <span>Integrasi Tombol WhatsApp & Form Leads</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-500 shrink-0 mt-0.5"></i>
+                                <span>Gratis Domain (.com/.id) & SSL HTTPS 1 Tahun</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-500 shrink-0 mt-0.5"></i>
+                                <span>Pengerjaan Cepat (3–5 Hari Kerja)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('Landing Page')" class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm text-sky-700 dark:text-sky-300 bg-sky-500/15 hover:bg-sky-600 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white border border-sky-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Pilih Paket Landing Page</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- PAKET 2: WEBSITE STATIS (PALING POPULER) -->
+                <div class="relative glass-card card-hover rounded-3xl p-8 flex flex-col justify-between shadow-2xl border-2 border-teal-500 dark:border-teal-400 lg:-translate-y-3">
+                    <!-- Popular Badge -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-sky-600 via-teal-500 to-emerald-500 shadow-lg shadow-teal-500/30">
+                            ★ Paling Populer
+                        </span>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-1">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300">
+                                Company Profile & UMKM
+                            </span>
+                            <i data-lucide="globe" class="w-6 h-6 text-teal-500"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mb-2">Website Statis</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                            Ideal untuk company profile perusahaan, portofolio agensi, klinik, sekolah, maupun katalog UMKM.
+                        </p>
+
+                        <div class="mb-6 pb-6 border-b border-slate-200/70 dark:border-slate-800">
+                            <span class="text-xs text-slate-500 dark:text-slate-400"></span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="font-heading font-extrabold text-3xl sm:text-4xl bg-gradient-to-r from-sky-600 to-emerald-500 dark:from-sky-400 dark:to-emerald-400 bg-clip-text text-transparent"></span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400"></span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 dark:text-slate-300 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Multi-Halaman (Hingga 5–7 Halaman Lengkap)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Desain Custom Eksklusif & UI/UX Responsif</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Performa Super Cepat & Optimasi SEO Dasar</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Integrasi Google Maps, Sosial Media & WhatsApp</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Gratis Domain, Hosting Cepat & SSL 1 Tahun</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('Website Statis')" class="w-full py-4 px-6 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 shadow-lg shadow-teal-600/25 hover:shadow-teal-600/40 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Pilih Paket Website Statis</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- PAKET 3: FULL-STACK WEB APP -->
+                <div class="glass-card card-hover rounded-3xl p-8 flex flex-col justify-between shadow-lg border border-slate-200/80 dark:border-slate-800">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                                Sistem Custom & Scalable
+                            </span>
+                            <i data-lucide="cpu" class="w-6 h-6 text-emerald-500"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mb-2">Full-Stack Web App</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                            Solusi sistem informasi custom, e-commerce lengkap, SaaS, portal booking, dan aplikasi berbasis database.
+                        </p>
+
+                        <div class="mb-6 pb-6 border-b border-slate-200/70 dark:border-slate-800">
+                            <span class="text-xs text-slate-500 dark:text-slate-400"></span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white"></span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400"></span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 dark:text-slate-300 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Frontend Modern + Backend (Node.js / Python / PHP)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Dashboard Admin Interaktif & Manajemen Konten</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Database Terstruktur & Autentikasi Multi-Role</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Integrasi REST API & Payment Gateway (Midtrans/Xendit)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span>Dokumentasi Sistem & Garansi Maintenance 3 Bulan</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('Full-Stack Web App')" class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white border border-emerald-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Pilih Paket Full-Stack</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ALUR KERJA SINGKAT
+    =========================================== -->
+    <section id="proses" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-3">
+                        4 Langkah Mudah Wujudkan Website Anda
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        Proses transparan tanpa ribet, didampingi tim profesional dari awal hingga peluncuran.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="relative text-center sm:text-left">
+                        <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-heading font-bold flex items-center justify-center mx-auto sm:mx-0 mb-4 shadow-md shadow-sky-600/20">1</div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">Konsultasi & Konsep</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Diskusikan tujuan bisnis, referensi desain, dan fitur yang dibutuhkan.</p>
+                    </div>
+                    <div class="relative text-center sm:text-left">
+                        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-heading font-bold flex items-center justify-center mx-auto sm:mx-0 mb-4 shadow-md shadow-teal-600/20">2</div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">Desain UI & Prototyping</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Kami merancang tampilan modern yang sesuai identitas brand Anda.</p>
+                    </div>
+                    <div class="relative text-center sm:text-left">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-heading font-bold flex items-center justify-center mx-auto sm:mx-0 mb-4 shadow-md shadow-emerald-600/20">3</div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">Development & Testing</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Pengkodean bersih, integrasi fitur, serta uji kecepatan dan responsivitas.</p>
+                    </div>
+                    <div class="relative text-center sm:text-left">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-500 text-white font-heading font-bold flex items-center justify-center mx-auto sm:mx-0 mb-4 shadow-md shadow-teal-600/20">4</div>
+                        <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">Go Live & Serah Terima</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Website online di domain resmi Anda lengkap dengan panduan pengelolaan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CTA & FORMULIR KONTAK
+    =========================================== -->
+    <section id="kontak" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-[2rem] overflow-hidden p-1 bg-gradient-to-br from-sky-500 via-teal-500 to-emerald-500 shadow-2xl">
+                <div class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl rounded-[1.85rem] p-6 sm:p-10 lg:p-14">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                        
+                        <!-- Left Persuasive Copy -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Gratis Konsultasi & Estimasi Biaya</span>
+                            </div>
+
+                            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight text-slate-900 dark:text-white">
+                                Siap membawa bisnis Anda online?
+                            </h2>
+
+                            <p class="text-lg font-semibold text-teal-600 dark:text-teal-400">
+                                Silahkan hubungi kami — tim kami siap membantu mewujudkan website impian Anda!
+                            </p>
+
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Ceritakan kebutuhan proyek Anda melalui formulir di samping. Kami akan merespons dengan rekomendasi paket terbaik dan penawaran harga transparan dalam waktu kurang dari 1x24 jam.
+                            </p>
+
+                            <!-- Contact Info Cards -->
+                            <div class="space-y-4 pt-2">
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">WhatsApp & Telepon</p>
+                                        <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">+62 858-8880-0810</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800">
+                                    <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Email Resmi</p>
+                                        <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">hostertrev@gmail.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Interactive Form -->
+                        <div class="lg:col-span-7">
+                            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xl">
+                                <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-1">Formulir Pemesanan & Konsultasi</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">Lengkapi data di bawah ini untuk memulai diskusi proyek Anda.</p>
+
+                                <form id="contact-form" class="space-y-5">
+                                    <!-- Nama Lengkap -->
+                                    <div>
+                                        <label for="nama" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                                            Nama Lengkap / Nama Bisnis <span class="text-rose-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                                <i data-lucide="user" class="w-4 h-4"></i>
+                                            </span>
+                                            <input type="text" id="nama" name="nama" required placeholder="Contoh: Budi Santoso — PT Maju Bersama"
+                                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                                        </div>
+                                    </div>
+
+                                    <!-- Email / No. WhatsApp -->
+                                    <div class="grid sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label for="kontak-input" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                                                No. WhatsApp / Email <span class="text-rose-500">*</span>
+                                            </label>
+                                            <div class="relative">
+                                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                                                </span>
+                                                <input type="text" id="kontak-input" name="kontak" required placeholder="0812xxxx / email@anda.com"
+                                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                                            </div>
+                                        </div>
+
+                                        <!-- Pilihan Paket -->
+                                        <div>
+                                            <label for="paket-select" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                                                Pilihan Paket Layanan <span class="text-rose-500">*</span>
+                                            </label>
+                                            <div class="relative">
+                                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                                    <i data-lucide="package" class="w-4 h-4"></i>
+                                                </span>
+                                                <select id="paket-select" name="paket" required
+                                                    class="w-full pl-10 pr-8 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all appearance-none cursor-pointer">
+                                                    <option value="Landing Page">Paket Landing Page </option>
+                                                    <option value="Website Statis" selected>Paket Website Statis </option>
+                                                    <option value="Full-Stack Web App">Paket Full-Stack Web App</option>
+                                                    <option value="Custom / Konsultasi Dulu">Kebutuhan Custom / Konsultasi Dulu</option>
+                                                </select>
+                                                <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 pointer-events-none">
+                                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Detail Kebutuhan Project -->
+                                    <div>
+                                        <label for="pesan" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                                            Pesan / Detail Kebutuhan Project <span class="text-rose-500">*</span>
+                                        </label>
+                                        <textarea id="pesan" name="pesan" rows="4" required placeholder="Ceritakan gambaran singkat website yang Anda inginkan, contoh referensi website, atau fitur khusus yang dibutuhkan..."
+                                            class="w-full p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"></textarea>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <button type="submit" class="w-full py-4 px-6 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 shadow-lg shadow-teal-600/25 hover:shadow-xl hover:shadow-teal-600/35 transition-all flex items-center justify-center gap-2.5 active:scale-[0.99] cursor-pointer">
+                                        <i data-lucide="send" class="w-5 h-5"></i>
+                                        <span>Kirim Permintaan Konsultasi</span>
+                                    </button>
+                                </form>
+
+                                <!-- Feedback Notification Box (Hidden by Default) -->
+                                <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-900 dark:text-emerald-200 transition-all">
+                                    <div class="flex items-start gap-3.5">
+                                        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                            <i data-lucide="check" class="w-5 h-5"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-heading font-bold text-base text-emerald-800 dark:text-emerald-300">Pesan Berhasil Terkirim!</h4>
+                                            <p id="feedback-summary" class="text-xs sm:text-sm mt-1 leading-relaxed opacity-90"></p>
+                                            <div class="mt-4 flex flex-wrap gap-3">
+                                                <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all">
+                                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                                    <span>Lanjut Chat Langsung via WhatsApp</span>
+                                                </a>
+                                                <button type="button" onclick="resetContactForm()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-white transition-all cursor-pointer">
+                                                    Kirim Pesan Baru
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 pt-14 pb-10 bg-white/50 dark:bg-slate-950/60 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-slate-200/70 dark:border-slate-800/70">
+                <!-- Brand -->
+                <div class="md:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-600 via-teal-500 to-emerald-500 flex items-center justify-center text-white">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-slate-900 dark:text-white">SYUBAND TECH</span>
+                    </a>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+                        Jasa pembuatan website profesional untuk membantu UMKM, startup, dan perusahaan tampil kredibel, modern, dan kompetitif di era digital.
+                    </p>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-4">Layanan Kami</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <li><a href="#paket" onclick="selectPackage('Landing Page')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Jasa Landing Page</a></li>
+                        <li><a href="#paket" onclick="selectPackage('Website Statis')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Website Statis & Company Profile</a></li>
+                        <li><a href="#paket" onclick="selectPackage('Full-Stack Web App')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Full-Stack Web Application</a></li>
+                        <li><a href="#keunggulan" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Optimasi Kecepatan & SEO</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-teal-500 shrink-0"></i>
+                            <span>Seluruh Indonesia</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-teal-500 shrink-0"></i>
+                            <span>+62 858-8880-0810</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-teal-500 shrink-0"></i>
+                            <span>hostertrev@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <p>&copy; <span id="current-year"></span> SYUBAND TECH. Hak Cipta Dilindungi.</p>
+                <p><b>WEB DEVELOPER EXPERT</b></p>
+                <p>Dibuat dengan standar performa tinggi & desain responsif.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERACTIVITY
+    =========================================== -->
+    <script>
+        // 1. Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Dark Mode & Light Mode Logic (with System Preference & LocalStorage)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('nusaweb-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            } else {
+                htmlEl.classList.remove('dark');
+            }
+        }
+        initTheme();
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('nusaweb-theme', isDark ? 'dark' : 'light');
+        });
+
+        // 3. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 4. Select Package Button Handler (Auto-fill Dropdown & Smooth Scroll)
+        function selectPackage(packageName) {
+            const selectEl = document.getElementById('paket-select');
+            const kontakSection = document.getElementById('kontak');
+            const namaInput = document.getElementById('nama');
+
+            // Set dropdown value
+            if (selectEl) {
+                selectEl.value = packageName;
+                // Highlight select briefly
+                selectEl.classList.add('ring-2', 'ring-teal-500');
+                setTimeout(() => {
+                    selectEl.classList.remove('ring-2', 'ring-teal-500');
+                }, 1500);
+            }
+
+            // Smooth scroll to contact section
+            if (kontakSection) {
+                kontakSection.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    if (namaInput) namaInput.focus({ preventScroll: true });
+                }, 650);
+            }
+        }
+
+        // 5. Interactive Contact Form Submission & WhatsApp Deep Link
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const feedbackSummary = document.getElementById('feedback-summary');
+        const waDirectBtn = document.getElementById('wa-direct-btn');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const kontak = document.getElementById('kontak-input').value.trim();
+            const paket = document.getElementById('paket-select').value;
+            const pesan = document.getElementById('pesan').value.trim();
+
+            if (!nama || !kontak || !pesan) return;
+
+            // Populate feedback summary
+            feedbackSummary.innerHTML = `Terima kasih <strong>${escapeHTML(nama)}</strong>! Permintaan Anda untuk layanan <strong>${escapeHTML(paket)}</strong> telah kami catat. Tim kami akan segera menghubungi Anda melalui <strong>${escapeHTML(kontak)}</strong>.`;
+
+            // Construct WhatsApp pre-filled URL
+            const waNumber = '6281234567890';
+            const waText = `Halo NusaWeb Studio!%0A%0ASaya ingin konsultasi pembuatan website:%0A• *Nama:* ${encodeURIComponent(nama)}%0A• *Kontak:* ${encodeURIComponent(kontak)}%0A• *Pilihan Paket:* ${encodeURIComponent(paket)}%0A• *Kebutuhan:* ${encodeURIComponent(pesan)}`;
+            waDirectBtn.href = `https://wa.me/${waNumber}?text=${waText}`;
+
+            // Show feedback & hide form cleanly
+            contactForm.classList.add('hidden');
+            formFeedback.classList.remove('hidden');
+            lucide.createIcons();
+        });
+
+        function resetContactForm() {
+            contactForm.reset();
+            formFeedback.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        }
+
+        // Helper to prevent XSS in feedback preview
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // 6. Subtle Cursor Spotlight Effect on Desktop
+        const cursorGlow = document.getElementById('cursor-glow');
+        if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+            document.addEventListener('mousemove', (e) => {
+                cursorGlow.style.opacity = '1';
+                cursorGlow.style.left = `${e.clientX}px`;
+                cursorGlow.style.top = `${e.clientY}px`;
+            });
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+            });
+        }
+    </script>
+</body>
+</html>
